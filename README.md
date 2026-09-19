@@ -85,3 +85,4 @@ Open **http://localhost:3000**
 - **Backend**: FastAPI, Python 3.14, SQLite, Uvicorn
 - **AI**: Groq (Llama 3.3 70B), Google Gemini
 - **Email**: SMTP (Gmail)
+"# Skillora-AI-Placement-preparation-" 
