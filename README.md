@@ -86,3 +86,4 @@ Open **http://localhost:3000**
 - **AI**: Groq (Llama 3.3 70B), Google Gemini
 - **Email**: SMTP (Gmail)
 "# Skillora-AI-Placement-preparation-" 
+Live Link:https://skillora-dun.vercel.app/
