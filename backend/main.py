@@ -1,5 +1,9 @@
+import asyncio
+import os
+import httpx
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from contextlib import asynccontextmanager
 
 from routes.hello import router as hello_router
 from routes.roadmap import router as roadmap_router
@@ -14,7 +18,29 @@ from routes.aptitude import router as aptitude_router
 from routes.topics import router as topics_router
 from routes.admin import router as admin_router
 
-app = FastAPI()
+SELF_URL = os.getenv(
+    "RENDER_EXTERNAL_URL",
+    "https://skillora-ai-placement-preparation-34jn.onrender.com"
+)
+
+async def keep_alive():
+    """Ping self every 14 minutes so Render free tier never sleeps."""
+    await asyncio.sleep(60)  # wait 1 min after startup before first ping
+    while True:
+        try:
+            async with httpx.AsyncClient(timeout=10) as client:
+                await client.get(f"{SELF_URL}/")
+        except Exception:
+            pass
+        await asyncio.sleep(14 * 60)  # 14 minutes
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    task = asyncio.create_task(keep_alive())
+    yield
+    task.cancel()
+
+app = FastAPI(lifespan=lifespan)
 
 # Allow frontend to talk to backend
 app.add_middleware(
