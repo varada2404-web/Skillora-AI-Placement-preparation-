@@ -1,7 +1,6 @@
 {
   "framework": "nextjs",
   "buildCommand": "npm run build",
-  "outputDirectory": "out",
   "installCommand": "npm install",
   "env": {
     "NEXT_PUBLIC_API_URL": "https://skillora-ai-placement-preparation-34jn.onrender.com"
